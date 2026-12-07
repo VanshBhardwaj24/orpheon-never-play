@@ -1,14 +1,14 @@
 {
   "id": "io.github.vanshbhardwaj24.neverplay",
   "name": "Never Play",
-  "version": "1.0.0",
-  "versionCode": 1,
+  "version": "1.1.0",
+  "versionCode": 2,
   "author": "Vansh Bhardwaj",
   "description": "Skip songs, artists and albums you never want to hear again, plus words like sped up or karaoke. Add them from the ⋯ menu or the player. Works offline: nothing is sent anywhere.",
   "homepage": "https://github.com/VanshBhardwaj24/orpheon-never-play",
   "category": "playback",
   "tags": ["block", "skip", "dislike", "never play", "filter", "artists", "sped up"],
-  "changelog": "First version: never play a song, artist or album from the ⋯ menu or the player, and skip titles with words you list.",
+  "changelog": "New in 1.1.0:\n- A welcome note with the three ways to use it.\n- The store page, welcome note and settings in 10 more languages: Русский, Українська, Español, Português, Français, Deutsch, Türkçe, Bahasa Indonesia, हिन्दी, العربية.\n- Settings: Rate Never Play.\n- Once, after a week and 10 skips, one notice asks you to rate it in the store.",
   "actions": [
     { "name": "menu.items", "why": "Adds Never play this song / artist / album to the ⋯ menu" },
     { "name": "player.buttons", "why": "Adds a Never play this song button under the player" },
@@ -23,6 +23,413 @@
     { "key": "tell", "type": "toggle", "label": "Tell me when a song is skipped", "default": true },
     { "key": "show", "type": "button", "label": "Show my list", "description": "Says how many songs, artists and albums are on the list." },
     { "key": "clear", "type": "button", "label": "Clear the list", "description": "Removes every song, artist and album (not the words)." },
+    { "key": "rate", "type": "button", "label": "Rate Never Play", "description": "Open Extensions → Store → Never Play and tap \"Rate it good\". A 👍 helps other people find it (it needs a GitHub account)." },
     { "key": "support", "type": "button", "label": "Support Never Play", "description": "Free and open source. A coffee keeps updates coming: ko-fi.com/vanshmusic. Also by me: Fresh Home, new releases and charts on Home." }
-  ]
+  ],
+  "welcome": {
+    "message": "Never Play skips the songs, artists and albums you never want to hear, and titles with words you list. It skips them when they start, so they still show in lists. Nothing is sent anywhere.",
+    "steps": ["On a song, open ⋯ and tap \"Never play this song\", or \"Never play\" with the artist's name.", "Or tap \"Never play this song\" under the player while it plays.", "Optional: list words like sped up or karaoke in this extension's settings."]
+  },
+  "translations": {
+    "ru": {
+      "description": "Пропускает песни, исполнителей и альбомы, которые вы не хотите слышать, а также слова вроде sped up или karaoke. Добавляйте их из меню ⋯ или с плеера. Работает офлайн: ничего никуда не отправляется.",
+      "welcome": {
+        "message": "Never Play пропускает песни, исполнителей и альбомы, которые вы не хотите слышать, и названия с заданными словами. Пропуск происходит при старте песни, поэтому в списках они остаются. Ничего никуда не отправляется.",
+        "steps": [
+          "У песни откройте ⋯ и нажмите \"Never play this song\" или «Never play» с именем исполнителя.",
+          "Или нажмите \"Never play this song\" под плеером во время песни.",
+          "По желанию: добавьте слова вроде sped up или karaoke в настройках расширения."
+        ]
+      },
+      "actions": {
+        "menu.items": "Добавляет пункты «Never play» для песни, исполнителя и альбома в меню ⋯",
+        "player.buttons": "Добавляет кнопку «Never play this song» под плеером",
+        "playback.events": "Видит каждую новую песню, чтобы заметить заблокированную",
+        "playback.control": "Переключает на следующую песню, когда играет заблокированная",
+        "storage": "Хранит ваш список на телефоне",
+        "settings.page": "Ваши слова, размер списка и его очистка",
+        "notify": "Сообщает, какую песню пропустили и почему"
+      },
+      "settings": {
+        "words": {
+          "label": "Пропускать названия с этими словами"
+        },
+        "tell": {
+          "label": "Сообщать о пропущенной песне"
+        },
+        "show": {
+          "label": "Показать мой список"
+        },
+        "clear": {
+          "label": "Очистить список"
+        },
+        "rate": {
+          "label": "Оценить Never Play"
+        },
+        "support": {
+          "label": "Поддержать Never Play"
+        }
+      }
+    },
+    "uk": {
+      "description": "Пропускає пісні, виконавців і альбоми, які ви не хочете чути, а також слова на кшталт sped up чи karaoke. Додавайте їх з меню ⋯ або з плеєра. Працює офлайн: нічого нікуди не надсилається.",
+      "welcome": {
+        "message": "Never Play пропускає пісні, виконавців і альбоми, які ви не хочете чути, та назви із заданими словами. Пропуск відбувається на старті пісні, тому в списках вони лишаються. Нічого нікуди не надсилається.",
+        "steps": [
+          "У пісні відкрийте ⋯ і натисніть \"Never play this song\" або «Never play» з іменем виконавця.",
+          "Або натисніть \"Never play this song\" під плеєром під час пісні.",
+          "За бажанням: додайте слова на кшталт sped up чи karaoke в налаштуваннях розширення."
+        ]
+      },
+      "actions": {
+        "menu.items": "Додає пункти «Never play» для пісні, виконавця й альбому в меню ⋯",
+        "player.buttons": "Додає кнопку «Never play this song» під плеєром",
+        "playback.events": "Бачить кожну нову пісню, щоб помітити заблоковану",
+        "playback.control": "Перемикає на наступну пісню, коли грає заблокована",
+        "storage": "Зберігає ваш список на телефоні",
+        "settings.page": "Ваші слова, розмір списку та його очищення",
+        "notify": "Повідомляє, яку пісню пропустили і чому"
+      },
+      "settings": {
+        "words": {
+          "label": "Пропускати назви з цими словами"
+        },
+        "tell": {
+          "label": "Повідомляти про пропущену пісню"
+        },
+        "show": {
+          "label": "Показати мій список"
+        },
+        "clear": {
+          "label": "Очистити список"
+        },
+        "rate": {
+          "label": "Оцінити Never Play"
+        },
+        "support": {
+          "label": "Підтримати Never Play"
+        }
+      }
+    },
+    "es": {
+      "description": "Salta las canciones, artistas y álbumes que no quieres volver a oír, y palabras como sped up o karaoke. Añádelos desde el menú ⋯ o el reproductor. Funciona sin conexión: no se envía nada a ningún sitio.",
+      "welcome": {
+        "message": "Never Play salta las canciones, artistas y álbumes que no quieres oír, y los títulos con las palabras que indiques. Los salta cuando empiezan, así que siguen apareciendo en las listas. No se envía nada a ningún sitio.",
+        "steps": [
+          "En una canción, abre ⋯ y toca \"Never play this song\", o «Never play» con el nombre del artista.",
+          "O toca \"Never play this song\" bajo el reproductor mientras suena.",
+          "Opcional: escribe palabras como sped up o karaoke en los ajustes de la extensión."
+        ]
+      },
+      "actions": {
+        "menu.items": "Añade «Never play» para canción, artista y álbum al menú ⋯",
+        "player.buttons": "Añade un botón «Never play this song» bajo el reproductor",
+        "playback.events": "Ve cada canción nueva para saber cuándo suena una bloqueada",
+        "playback.control": "Pasa a la siguiente canción cuando empieza una bloqueada",
+        "storage": "Guarda tu lista en este teléfono",
+        "settings.page": "Tus palabras, el tamaño de la lista y vaciarla",
+        "notify": "Te dice qué canción se saltó y por qué"
+      },
+      "settings": {
+        "words": {
+          "label": "Saltar títulos con estas palabras"
+        },
+        "tell": {
+          "label": "Avisarme cuando se salte una canción"
+        },
+        "show": {
+          "label": "Mostrar mi lista"
+        },
+        "clear": {
+          "label": "Vaciar la lista"
+        },
+        "rate": {
+          "label": "Valorar Never Play"
+        },
+        "support": {
+          "label": "Apoyar Never Play"
+        }
+      }
+    },
+    "pt-BR": {
+      "description": "Pula as músicas, artistas e álbuns que você não quer mais ouvir, e palavras como sped up ou karaoke. Adicione pelo menu ⋯ ou pelo player. Funciona offline: nada é enviado a lugar nenhum.",
+      "welcome": {
+        "message": "O Never Play pula as músicas, artistas e álbuns que você não quer ouvir, e títulos com as palavras que você listar. Ele pula quando elas começam, então ainda aparecem nas listas. Nada é enviado a lugar nenhum.",
+        "steps": [
+          "Em uma música, abra ⋯ e toque em \"Never play this song\", ou «Never play» com o nome do artista.",
+          "Ou toque em \"Never play this song\" embaixo do player enquanto toca.",
+          "Opcional: liste palavras como sped up ou karaoke nos ajustes da extensão."
+        ]
+      },
+      "actions": {
+        "menu.items": "Adiciona «Never play» para música, artista e álbum ao menu ⋯",
+        "player.buttons": "Adiciona um botão «Never play this song» embaixo do player",
+        "playback.events": "Vê cada música nova para saber quando toca uma bloqueada",
+        "playback.control": "Pula para a próxima música quando uma bloqueada começa",
+        "storage": "Guarda sua lista neste celular",
+        "settings.page": "Suas palavras, o tamanho da lista e como limpá-la",
+        "notify": "Diz qual música foi pulada e por quê"
+      },
+      "settings": {
+        "words": {
+          "label": "Pular títulos com estas palavras"
+        },
+        "tell": {
+          "label": "Avisar quando uma música for pulada"
+        },
+        "show": {
+          "label": "Mostrar minha lista"
+        },
+        "clear": {
+          "label": "Limpar a lista"
+        },
+        "rate": {
+          "label": "Avaliar o Never Play"
+        },
+        "support": {
+          "label": "Apoiar o Never Play"
+        }
+      }
+    },
+    "fr": {
+      "description": "Passe les titres, artistes et albums que vous ne voulez plus entendre, ainsi que des mots comme sped up ou karaoke. Ajoutez-les depuis le menu ⋯ ou le lecteur. Fonctionne hors ligne : rien n'est envoyé nulle part.",
+      "welcome": {
+        "message": "Never Play passe les titres, artistes et albums que vous ne voulez pas entendre, et les titres contenant des mots de votre liste. Il les passe au démarrage, donc ils restent visibles dans les listes. Rien n'est envoyé nulle part.",
+        "steps": [
+          "Sur un titre, ouvrez ⋯ et touchez \"Never play this song\", ou « Never play » avec le nom de l'artiste.",
+          "Ou touchez \"Never play this song\" sous le lecteur pendant l'écoute.",
+          "Facultatif : listez des mots comme sped up ou karaoke dans les réglages de l'extension."
+        ]
+      },
+      "actions": {
+        "menu.items": "Ajoute « Never play » pour titre, artiste et album au menu ⋯",
+        "player.buttons": "Ajoute un bouton « Never play this song » sous le lecteur",
+        "playback.events": "Voit chaque nouveau titre pour repérer un titre bloqué",
+        "playback.control": "Passe au titre suivant quand un titre bloqué démarre",
+        "storage": "Garde votre liste sur ce téléphone",
+        "settings.page": "Vos mots, la taille de la liste et son effacement",
+        "notify": "Dit quel titre a été passé et pourquoi"
+      },
+      "settings": {
+        "words": {
+          "label": "Passer les titres contenant ces mots"
+        },
+        "tell": {
+          "label": "Me prévenir quand un titre est passé"
+        },
+        "show": {
+          "label": "Afficher ma liste"
+        },
+        "clear": {
+          "label": "Effacer la liste"
+        },
+        "rate": {
+          "label": "Noter Never Play"
+        },
+        "support": {
+          "label": "Soutenir Never Play"
+        }
+      }
+    },
+    "de": {
+      "description": "Überspringt Songs, Künstler und Alben, die du nie wieder hören willst, plus Wörter wie sped up oder karaoke. Füge sie über das ⋯-Menü oder den Player hinzu. Funktioniert offline: Es wird nichts versendet.",
+      "welcome": {
+        "message": "Never Play überspringt Songs, Künstler und Alben, die du nicht hören willst, und Titel mit Wörtern aus deiner Liste. Es überspringt sie beim Start, daher bleiben sie in Listen sichtbar. Es wird nichts versendet.",
+        "steps": [
+          "Öffne bei einem Song ⋯ und tippe auf \"Never play this song\" oder «Never play» mit dem Künstlernamen.",
+          "Oder tippe während der Wiedergabe unter dem Player auf \"Never play this song\".",
+          "Optional: Trage Wörter wie sped up oder karaoke in den Einstellungen der Erweiterung ein."
+        ]
+      },
+      "actions": {
+        "menu.items": "Fügt «Never play» für Song, Künstler und Album zum ⋯-Menü hinzu",
+        "player.buttons": "Fügt unter dem Player eine Schaltfläche «Never play this song» hinzu",
+        "playback.events": "Sieht jeden neuen Song, um gesperrte zu erkennen",
+        "playback.control": "Springt zum nächsten Song, wenn ein gesperrter beginnt",
+        "storage": "Speichert deine Liste auf diesem Handy",
+        "settings.page": "Deine Wörter, die Listengröße und das Leeren",
+        "notify": "Sagt dir, welcher Song übersprungen wurde und warum"
+      },
+      "settings": {
+        "words": {
+          "label": "Titel mit diesen Wörtern überspringen"
+        },
+        "tell": {
+          "label": "Mir sagen, wenn ein Song übersprungen wird"
+        },
+        "show": {
+          "label": "Meine Liste zeigen"
+        },
+        "clear": {
+          "label": "Liste leeren"
+        },
+        "rate": {
+          "label": "Never Play bewerten"
+        },
+        "support": {
+          "label": "Never Play unterstützen"
+        }
+      }
+    },
+    "tr": {
+      "description": "Bir daha duymak istemediğin şarkıları, sanatçıları ve albümleri, ayrıca sped up veya karaoke gibi sözcükleri atlar. ⋯ menüsünden veya oynatıcıdan ekle. Çevrimdışı çalışır: hiçbir yere bir şey gönderilmez.",
+      "welcome": {
+        "message": "Never Play, duymak istemediğin şarkıları, sanatçıları ve albümleri ve listelediğin sözcükleri içeren başlıkları atlar. Başladıklarında atlar, bu yüzden listelerde görünmeye devam ederler. Hiçbir yere bir şey gönderilmez.",
+        "steps": [
+          "Bir şarkıda ⋯ simgesini aç ve \"Never play this song\" veya sanatçı adıyla «Never play» seçeneğine dokun.",
+          "Ya da şarkı çalarken oynatıcının altındaki \"Never play this song\" düğmesine dokun.",
+          "İsteğe bağlı: eklentinin ayarlarına sped up veya karaoke gibi sözcükler yaz."
+        ]
+      },
+      "actions": {
+        "menu.items": "⋯ menüsüne şarkı, sanatçı ve albüm için «Never play» ekler",
+        "player.buttons": "Oynatıcının altına «Never play this song» düğmesi ekler",
+        "playback.events": "Engelli bir şarkı geldiğini anlamak için her yeni şarkıyı görür",
+        "playback.control": "Engelli bir şarkı başlayınca sonrakine geçer",
+        "storage": "Listeni bu telefonda tutar",
+        "settings.page": "Sözcüklerin, liste boyutu ve temizleme",
+        "notify": "Hangi şarkının neden atlandığını söyler"
+      },
+      "settings": {
+        "words": {
+          "label": "Bu sözcükleri içeren başlıkları atla"
+        },
+        "tell": {
+          "label": "Şarkı atlanınca haber ver"
+        },
+        "show": {
+          "label": "Listemi göster"
+        },
+        "clear": {
+          "label": "Listeyi temizle"
+        },
+        "rate": {
+          "label": "Never Play'i değerlendir"
+        },
+        "support": {
+          "label": "Never Play'i destekle"
+        }
+      }
+    },
+    "id": {
+      "description": "Lewati lagu, artis, dan album yang tidak ingin kamu dengar lagi, plus kata seperti sped up atau karaoke. Tambahkan dari menu ⋯ atau pemutar. Bekerja offline: tidak ada yang dikirim ke mana pun.",
+      "welcome": {
+        "message": "Never Play melewati lagu, artis, dan album yang tidak ingin kamu dengar, serta judul dengan kata dari daftarmu. Dilewati saat dimulai, jadi tetap tampil di daftar. Tidak ada yang dikirim ke mana pun.",
+        "steps": [
+          "Di sebuah lagu, buka ⋯ lalu ketuk \"Never play this song\", atau «Never play» dengan nama artis.",
+          "Atau ketuk \"Never play this song\" di bawah pemutar saat lagu berputar.",
+          "Opsional: daftarkan kata seperti sped up atau karaoke di pengaturan ekstensi."
+        ]
+      },
+      "actions": {
+        "menu.items": "Menambah «Never play» untuk lagu, artis, dan album ke menu ⋯",
+        "player.buttons": "Menambah tombol «Never play this song» di bawah pemutar",
+        "playback.events": "Melihat tiap lagu baru untuk tahu kapan lagu terblokir diputar",
+        "playback.control": "Pindah ke lagu berikutnya saat lagu terblokir mulai",
+        "storage": "Menyimpan daftarmu di ponsel ini",
+        "settings.page": "Kata-katamu, ukuran daftar, dan cara mengosongkannya",
+        "notify": "Memberi tahu lagu mana yang dilewati dan alasannya"
+      },
+      "settings": {
+        "words": {
+          "label": "Lewati judul dengan kata ini"
+        },
+        "tell": {
+          "label": "Beri tahu saat lagu dilewati"
+        },
+        "show": {
+          "label": "Tampilkan daftarku"
+        },
+        "clear": {
+          "label": "Kosongkan daftar"
+        },
+        "rate": {
+          "label": "Beri nilai Never Play"
+        },
+        "support": {
+          "label": "Dukung Never Play"
+        }
+      }
+    },
+    "hi": {
+      "description": "वे गाने, कलाकार और एल्बम छोड़ देता है जिन्हें आप दोबारा नहीं सुनना चाहते, साथ ही sped up या karaoke जैसे शब्द। इन्हें ⋯ मेनू या प्लेयर से जोड़ें। ऑफ़लाइन चलता है: कुछ भी कहीं नहीं भेजा जाता।",
+      "welcome": {
+        "message": "Never Play वे गाने, कलाकार और एल्बम छोड़ देता है जिन्हें आप नहीं सुनना चाहते, और आपकी सूची के शब्दों वाले शीर्षक भी। यह उन्हें शुरू होते ही छोड़ता है, इसलिए वे सूचियों में दिखते रहते हैं। कुछ भी कहीं नहीं भेजा जाता।",
+        "steps": [
+          "किसी गाने पर ⋯ खोलें और \"Never play this song\" या कलाकार के नाम के साथ «Never play» दबाएँ।",
+          "या गाना चलते समय प्लेयर के नीचे \"Never play this song\" दबाएँ।",
+          "वैकल्पिक: एक्सटेंशन की सेटिंग में sped up या karaoke जैसे शब्द जोड़ें।"
+        ]
+      },
+      "actions": {
+        "menu.items": "⋯ मेनू में गाने, कलाकार और एल्बम के लिए «Never play» जोड़ता है",
+        "player.buttons": "प्लेयर के नीचे «Never play this song» बटन जोड़ता है",
+        "playback.events": "हर नया गाना देखता है, ताकि ब्लॉक किया गाना पहचाने",
+        "playback.control": "ब्लॉक किया गाना शुरू होते ही अगले गाने पर जाता है",
+        "storage": "आपकी सूची इसी फ़ोन पर रखता है",
+        "settings.page": "आपके शब्द, सूची का आकार और उसे साफ़ करना",
+        "notify": "बताता है कौन सा गाना क्यों छोड़ा गया"
+      },
+      "settings": {
+        "words": {
+          "label": "इन शब्दों वाले शीर्षक छोड़ें"
+        },
+        "tell": {
+          "label": "गाना छोड़ने पर बताएँ"
+        },
+        "show": {
+          "label": "मेरी सूची दिखाएँ"
+        },
+        "clear": {
+          "label": "सूची साफ़ करें"
+        },
+        "rate": {
+          "label": "Never Play को रेट करें"
+        },
+        "support": {
+          "label": "Never Play को सपोर्ट करें"
+        }
+      }
+    },
+    "ar": {
+      "description": "يتخطى الأغاني والفنانين والألبومات التي لا تريد سماعها مجددًا، إضافةً إلى كلمات مثل sped up أو karaoke. أضفها من قائمة ⋯ أو من المشغّل. يعمل دون اتصال: لا يُرسل أي شيء إلى أي مكان.",
+      "welcome": {
+        "message": "يتخطى Never Play الأغاني والفنانين والألبومات التي لا تريد سماعها، والعناوين التي تحتوي كلمات من قائمتك. يتخطاها عند بدئها، فتبقى ظاهرة في القوائم. لا يُرسل أي شيء إلى أي مكان.",
+        "steps": [
+          "في أي أغنية افتح ⋯ واضغط \"Never play this song\" أو «Never play» مع اسم الفنان.",
+          "أو اضغط \"Never play this song\" أسفل المشغّل أثناء التشغيل.",
+          "اختياري: اكتب كلمات مثل sped up أو karaoke في إعدادات الإضافة."
+        ]
+      },
+      "actions": {
+        "menu.items": "يضيف «Never play» للأغنية والفنان والألبوم إلى قائمة ⋯",
+        "player.buttons": "يضيف زر «Never play this song» أسفل المشغّل",
+        "playback.events": "يرى كل أغنية جديدة ليعرف متى تأتي أغنية محظورة",
+        "playback.control": "ينتقل للأغنية التالية عند بدء أغنية محظورة",
+        "storage": "يحتفظ بقائمتك على هذا الهاتف",
+        "settings.page": "كلماتك وحجم القائمة ومسحها",
+        "notify": "يخبرك أي أغنية تم تخطيها ولماذا"
+      },
+      "settings": {
+        "words": {
+          "label": "تخطَّ العناوين التي تحتوي هذه الكلمات"
+        },
+        "tell": {
+          "label": "أخبرني عند تخطي أغنية"
+        },
+        "show": {
+          "label": "اعرض قائمتي"
+        },
+        "clear": {
+          "label": "امسح القائمة"
+        },
+        "rate": {
+          "label": "قيّم Never Play"
+        },
+        "support": {
+          "label": "ادعم Never Play"
+        }
+      }
+    }
+  }
 }

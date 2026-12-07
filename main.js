@@ -7,6 +7,8 @@ var MAX_BYTES = 450000;            // storage holds 512 KB; stay well under it
 var MAX_IN_A_ROW = 5;              // after this many skips in a row, let songs play for a while
 var PAUSE_MS = 10 * 60 * 1000;
 var STREAK_GAP = 90 * 1000;        // skips further apart than this are not "in a row"
+var DAY = 24 * 3600 * 1000;
+var ASK_AFTER_SKIPS = 10;          // the one rating request comes after a week and this many skips
 
 function get(key, fallback) { var v = myspoti.storage.get(key); return v === undefined || v === null ? fallback : v; }
 function setting(key, fallback) { var v = myspoti.settings.get(key); return v === undefined || v === null ? fallback : v; }
@@ -75,8 +77,21 @@ myspoti.on('track', function (t) {
   }
   myspoti.player.next();
   myspoti.storage.set('streak', { n: n, at: now, pauseUntil: 0 });
+  var total = get('total', 0) + 1;
+  myspoti.storage.set('total', total);
+  if (askRating(total, now)) return;
   if (n === 1) say('Skipped ' + t.title + ': ' + why + '.');
 });
+
+// Once ever, never before a week of use and 10 skips: a request to rate it in the store. Only while
+// skip notices are on, and marked done only once it was shown (notify allows 5 an hour).
+function askRating(total, now) {
+  if (get('asked', false) || total < ASK_AFTER_SKIPS || now - get('since', now) < 7 * DAY || !setting('tell', true)) return false;
+  try { myspoti.notify('Never Play has skipped ' + total + ' songs for you. Like it? Tap "Rate it good" in Extensions → Store → Never Play.'); }
+  catch (e) { return false; }
+  myspoti.storage.set('asked', true);
+  return true;
+}
 
 // ---------- menu and player ----------
 
@@ -159,9 +174,20 @@ myspoti.on('setting', function (e) {
     var d = load();
     tellUser('Never play: ' + count(d.songs) + ' songs, ' + count(d.artists) + ' artists, ' + count(d.albums) + ' albums, ' + words().length + ' words.');
   }
+  if (e.key === 'rate' && e.pressed) tellUser('Open Extensions → Store → Never Play and tap "Rate it good". Thank you!');
   if (e.key === 'clear' && e.pressed) {
     save({ songs: {}, artists: {}, albums: {} });
     myspoti.storage.set('streak', { n: 0, at: 0, pauseUntil: 0 });
     tellUser('Your Never Play list is empty.');
   }
 });
+
+// First use: the oldest entry on the list (1.0.0 kept no date of its own), else now.
+function firstUse() {
+  var d = load(), first = Date.now();
+  Object.keys(d.songs).forEach(function (k) { if (d.songs[k].at < first) first = d.songs[k].at; });
+  Object.keys(d.artists).forEach(function (k) { if (d.artists[k] < first) first = d.artists[k]; });
+  Object.keys(d.albums).forEach(function (k) { if (d.albums[k] < first) first = d.albums[k]; });
+  return first;
+}
+if (get('since', 0) === 0) myspoti.storage.set('since', firstUse());

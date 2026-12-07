@@ -1,0 +1,9 @@
+{
+  "offline": true,
+  "settings": { "words": "karaoke" },
+  "track": { "title": "Song karaoke", "artist": "Fine Band" },
+  "steps": [
+    { "event": "track" },
+    { "storage": { "asked": true, "total": 10 } }
+  ]
+}
